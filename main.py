@@ -26,3 +26,15 @@ def add_job(job: Job):
     new_id = cur.lastrowid
     conn.close()
     return {"id": new_id}
+
+@app.get("/jobs")
+def list_jobs():
+    conn = get_conn()
+    rows = conn.execute(
+        "SELECT id, title, company, location FROM jobs"
+    ).fetchall()
+    conn.close()
+    return [
+        {"id": r[0], "title": r[1], "company": r[2], "location": r[3]}
+        for r in rows
+    ]
