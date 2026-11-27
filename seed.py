@@ -12,6 +12,16 @@ JOBS = [
     ("Digital Marketing Intern", "BrandBuzz", "Plan social media campaigns, write content and track engagement numbers.", "Remote"),
     ("Business Analyst", "FinEdge", "Gather requirements from clients, write reports and analyse business processes.", "Mumbai"),
     ("Data Engineer", "StreamData", "Build data pipelines with Python and SQL. Move and clean large datasets.", "Bengaluru"),
+    ("Data Scientist", "Predictly", "Build predictive models from customer data. Use Python, statistics and machine learning to find patterns.", "Bengaluru"),
+    ("Full Stack Developer", "ShipIt", "Work on both React frontends and Node.js backends. Build features end to end.", "Remote"),
+    ("QA Engineer", "TestRight", "Write test cases, run automated tests and report bugs before each release.", "Pune"),
+    ("AI Research Intern", "DeepMind Labs India", "Read papers, run experiments on language models and help improve model accuracy.", "Hyderabad"),
+    ("Product Manager", "LaunchPad", "Decide what to build next. Talk to users, write requirements and work with engineers and designers.", "Gurugram"),
+    ("Content Writer", "WordCraft", "Write blog posts, product pages and email newsletters for a growing startup.", "Remote"),
+    ("HR Recruiter", "PeopleFirst", "Find candidates, screen resumes, schedule interviews and manage the hiring process.", "Mumbai"),
+    ("Customer Support Executive", "HelpDesk Pro", "Answer customer questions by chat and email, solve problems and keep customers happy.", "Ahmedabad"),
+    ("Cloud Security Engineer", "SafeNet", "Protect cloud systems from attacks. Review access rules, monitor threats and fix vulnerabilities.", "Delhi"),
+    ("Java Backend Developer", "BankTech", "Build secure payment services with Java and Spring Boot and SQL databases.", "Chennai"),
 ]
 
 init_db()
