@@ -11,7 +11,8 @@ def init_db():
             title TEXT NOT NULL,
             company TEXT NOT NULL,
             description TEXT NOT NULL,
-            location TEXT
+            location TEXT,
+            embedding BLOB
         )
     """)
     conn.commit()
