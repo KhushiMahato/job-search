@@ -1,4 +1,5 @@
 from db import init_db, get_conn
+from embeddings import embed, to_blob
 
 JOBS = [
     ("Python Backend Developer", "Acme Tech", "Build REST APIs with FastAPI and SQL. Work with Python, databases and cloud deployment.", "Bengaluru"),
@@ -17,10 +18,12 @@ init_db()
 conn = get_conn()
 conn.execute("DELETE FROM jobs")
 conn.execute("DELETE FROM sqlite_sequence WHERE name='jobs'")
-conn.executemany(
-    "INSERT INTO jobs (title, company, description, location) VALUES (?, ?, ?, ?)",
-    JOBS,
-)
+for title, company, description, location in JOBS:
+    vec = embed(f"{title}. {description}")
+    conn.execute(
+        "INSERT INTO jobs (title, company, description, location, embedding) VALUES (?, ?, ?, ?, ?)",
+        (title, company, description, location, to_blob(vec)),
+    )
 conn.commit()
 conn.close()
 print(f"loaded {len(JOBS)} jobs")
