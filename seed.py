@@ -16,6 +16,7 @@ JOBS = [
 init_db()
 conn = get_conn()
 conn.execute("DELETE FROM jobs")
+conn.execute("DELETE FROM sqlite_sequence WHERE name='jobs'")
 conn.executemany(
     "INSERT INTO jobs (title, company, description, location) VALUES (?, ?, ?, ?)",
     JOBS,
