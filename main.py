@@ -1,5 +1,6 @@
 import numpy as np
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from db import init_db, get_conn
 from embeddings import embed, to_blob, from_blob
@@ -15,7 +16,7 @@ class Job(BaseModel):
 
 @app.get("/")
 def home():
-    return {"message": "Job search API is running"}
+    return FileResponse("index.html")
 
 @app.post("/jobs")
 def add_job(job: Job):
