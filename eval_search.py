@@ -29,12 +29,14 @@ HARD = [
 
 def run(name, tests):
     hits = 0
+    top1 = 0
     for query, good_ids in tests:
         ids = [r["id"] for r in search(query, k=3)]
         ok = any(i in good_ids for i in ids)
         hits += ok
+        top1 += ids[0] in good_ids
         print("PASS" if ok else "FAIL", "|", query, "|", ids)
-    print(f"{name}: {hits}/{len(tests)} = {hits / len(tests):.0%}\n")
+    print(f"{name}: top-3 {hits}/{len(tests)} = {hits / len(tests):.0%}, top-1 {top1}/{len(tests)} = {top1 / len(tests):.0%}\n")
     return hits
 
 total = run("easy", EASY) + run("hard", HARD)
