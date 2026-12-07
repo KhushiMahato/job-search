@@ -1,10 +1,11 @@
 import numpy as np
-from sentence_transformers import SentenceTransformer
+from fastembed import TextEmbedding
 
-model = SentenceTransformer("all-MiniLM-L6-v2")
+model = TextEmbedding("sentence-transformers/all-MiniLM-L6-v2")
 
 def embed(text: str) -> np.ndarray:
-    return model.encode(text, normalize_embeddings=True).astype(np.float32)
+    vec = np.array(list(model.embed([text]))[0], dtype=np.float32)
+    return vec / np.linalg.norm(vec)
 
 def to_blob(vec: np.ndarray) -> bytes:
     return vec.tobytes()
