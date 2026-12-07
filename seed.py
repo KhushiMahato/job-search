@@ -29,7 +29,7 @@ conn = get_conn()
 conn.execute("DELETE FROM jobs")
 conn.execute("DELETE FROM sqlite_sequence WHERE name='jobs'")
 for title, company, description, location in JOBS:
-    vec = embed(f"{title}. {description}")
+    vec = embed(f"{title}. {title}. {description}")
     conn.execute(
         "INSERT INTO jobs (title, company, description, location, embedding) VALUES (?, ?, ?, ?, ?)",
         (title, company, description, location, to_blob(vec)),
