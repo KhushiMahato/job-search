@@ -1,0 +1,6 @@
+venv/
+.git/
+__pycache__/
+jobs.db
+.env
+terminal_ss/
